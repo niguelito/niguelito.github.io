@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    background: repeating-linear-gradient(45deg, #ff00d4 0 18px, #00ffea 18px 36px);
+    color: #0000aa;
+    font-family: "Comic Sans MS", cursive;
+    text-align: center
+}
+
+header {
+    background: #ff0;
+    border: 12px ridge red;
+    padding: 15px
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 100px);
+    margin: 0;
+    text-shadow: 5px 5px #ff00d4, -3px -3px lime;
+    transform: rotate(-2deg)
+}
+
+.banner {
+    background: blue;
+    color: #ff0;
+    font-weight: bold;
+    font-size: 22px;
+    padding: 9px;
+    overflow: hidden
+}
+
+.banner span {
+    display: inline-block;
+    animation: slide 12s linear infinite;
+    white-space: nowrap
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(100vw)
+    }
+
+    to {
+        transform: translateX(-100vw)
+    }
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 16px
+}
+
+.box {
+    background: #aaff00;
+    border: 15px groove #ff4500;
+    box-shadow: 12px 12px 0 purple;
+    padding: 25px
+}
+
+.box h2 {
+    font-size: clamp(28px, 5vw, 48px);
+    color: red;
+    text-decoration: underline;
+    margin: 0 0 12px
+}
+
+.instructions {
+    background: #fff;
+    color: #f0f;
+    font-size: 20px;
+    font-weight: bold;
+    border: 4px dashed blue;
+    padding: 10px
+}
+
+.slider-wrap {
+    background: #f0f;
+    border: 8px dotted yellow;
+    padding: 20px;
+    margin: 25px 0
+}
+
+.slider-label {
+    display: block;
+    background: #000;
+    color: #0f0;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 8px
+}
+
+.slider {
+    width: 100%;
+    height: 40px;
+    accent-color: red;
+    cursor: pointer
+}
+
+.ticks {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-weight: bold;
+    font-size: 20px
+}
+
+.game {
+    background: yellow;
+    border: 10px double blue;
+    padding: 25px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center
+}
+
+.game-number {
+    background: red;
+    color: white;
+    font-weight: bold;
+    padding: 5px 12px;
+    transform: rotate(3deg)
+}
+
+.game h3 {
+    font-size: clamp(32px, 7vw, 60px);
+    color: #d000b8;
+    margin: 18px 0;
+    text-shadow: 2px 2px cyan
+}
+
+.play {
+    display: inline-block;
+    background: blue;
+    color: yellow;
+    border: 7px outset #f90;
+    padding: 12px 24px;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: underline
+}
+
+.play:hover,
+.play:focus-visible {
+    background: red;
+    color: white
+}
+
+.warning {
+    color: red;
+    font-weight: bold;
+    font-size: 19px
+}
+
+footer {
+    background: #000;
+    color: #0f0;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 8px dashed #ff0
+}
+
+noscript a {
+    display: block;
+    color: blue;
+    margin: 8px
+}
+
+@media(max-width:500px) {
+    .box {
+        padding: 12px;
+        border-width: 9px
+    }
+
+    .slider-wrap {
+        padding: 10px
+    }
+
+    .ticks {
+        font-size: 16px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .banner span {
+        animation: none
+    }
+}

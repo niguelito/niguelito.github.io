@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>niguelito</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header>
+        <h1>★ HUB ★</h1>
+        <p><strong>miguel has the most amazing website on the internet</strong></p>
+    </header>
+    <main>
+        <section class="box" aria-labelledby="choose-title">
+            <h2 id="choose-title">PICK A GAME!!!</h2>
+            <div class="slider-wrap"><label class="slider-label" for="game-slider">GAME SELECTOR 3000™</label><input
+                    class="slider" id="game-slider" type="range" min="1" max="7" value="1" step="1"
+                    aria-describedby="slider-help">
+                <div class="ticks" aria-hidden="true">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                </div>
+                <p id="slider-help">Use the slider or your arrow keys to choose a game.</p>
+            </div>
+            <div class="game" aria-live="polite" aria-atomic="true"><span class="game-number" id="game-number">GAME #1
+                    OF 7</span>
+                <h3 id="game-title">Math Trivia</h3><a class="play" id="game-link" href="/tryyourmath-but-better">▶ PLAY
+                    THIS GAME!!! ◀</a>
+            </div>
+            <p class="warning">!!! MORE GAMES AWAIT ON THE SLIDER !!!</p><noscript>
+                <p>JavaScript is needed for the slider. Choose a game below:</p><a href="/tryyourmath-but-better">Math
+                    Trivia</a><a href="/income-simulator">Income Simulator</a><a href="/tetris">Tetris</a><a
+                    href="/clueguess-trivia">ClueGuess Trivia</a><a href="/casino-simulator">Cyber Casino</a><a
+                    href="/imposter">Impostor</a><a href="/mindvault-jeopardy">MindVault Jeopardy</a>
+            </noscript>
+        </section>
+    </main>
+    <footer>★ YOU ARE VISITOR #1,000,000* ★<br><small>*probably</small><br>© 2026 NIGUELITO HUB!!!</footer>
+    <script>
+        const games = [
+            { title: 'Math Trivia', path: '/tryyourmath-but-better' },
+            { title: 'Income Simulator', path: '/income-simulator' },
+            { title: 'Tetris', path: '/tetris' },
+            { title: 'ClueGuess Trivia', path: '/clueguess-trivia' },
+            { title: 'Cyber Casino', path: '/casino-simulator' },
+            { title: 'Impostor', path: '/imposter' },
+            { title: 'MindVault Jeopardy', path: '/mindvault-jeopardy' }
+        ];
+        const slider = document.getElementById('game-slider');
+        const title = document.getElementById('game-title');
+        const number = document.getElementById('game-number');
+        const link = document.getElementById('game-link');
+        function showGame() {
+            const game = games[Number(slider.value) - 1];
+            title.textContent = game.title;
+            number.textContent = `GAME #${slider.value} OF ${games.length}`;
+            link.href = game.path;
+            link.setAttribute('aria-label', `Play ${game.title}`);
+            slider.setAttribute('aria-valuetext', `${game.title}, game ${slider.value} of ${games.length}`);
+        }
+        slider.addEventListener('input', showGame);
+        showGame();
+    </script>
+</body>
+
+</html>
